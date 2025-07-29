@@ -38,9 +38,9 @@ An advanced multi-user web application for efficient vehicle parking management 
 
 * **Redis Caching** : High-performance data caching with automatic expiration
 * **Celery Background Jobs** :
-* Daily email reminders for inactive users
-* Monthly automated reports with detailed analytics
-* Asynchronous CSV export functionality
+  * Daily email reminders for inactive users
+  * Monthly automated reports with detailed analytics
+  * Asynchronous CSV export functionality
 * **Real-time Updates** : Live duration and cost calculation
 * **Email Integration** : MailHog for development email testing
 * **Responsive Design** : Bootstrap 5 for mobile and desktop compatibility
