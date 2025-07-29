@@ -52,3 +52,16 @@ An advanced multi-user web application for efficient vehicle parking management 
 * Optimized API response times with Redis
 * Asynchronous task processing to prevent UI blocking
 * Efficient database queries with SQLAlchemy ORM
+
+### Technology Stack
+
+**Backend**
+
+* **Flask** : Lightweight Python web framework
+* **Flask-SQLAlchemy** : ORM for database operations
+* **Flask-Security** : Authentication and authorization
+* **SQLite** : Lightweight database for data persistence
+* **Redis** : Caching and message broker
+* **Celery** : Asynchronous task processing
+* **Flask-Mail** : Email functionality
+* **Flask-CORS** : Cross-origin resource sharing
