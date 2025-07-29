@@ -1,0 +1,10 @@
+Flask
+Flask-Cors
+Flask-SQLAlchemy
+Flask-Security-Too
+Flask-Mail
+Flask-Caching
+SQLAlchemy
+tzdata
+celery
+redis
