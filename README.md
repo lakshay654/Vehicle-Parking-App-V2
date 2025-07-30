@@ -65,3 +65,65 @@ An advanced multi-user web application for efficient vehicle parking management 
 * **Celery** : Asynchronous task processing
 * **Flask-Mail** : Email functionality
 * **Flask-CORS** : Cross-origin resource sharing
+
+**Frontend**
+
+* **Vue.js 3** : Progressive JavaScript framework
+* **Vue Router** : Client-side routing
+* **Vuex** : State management
+* **Bootstrap 5** : Responsive CSS framework
+* **Chart.js** : Interactive data visualizations
+* **Axios** : HTTP client for API requests
+
+### Setup Instructions
+
+Prerequisites
+
+* Python
+* Node.js
+* Redis Server
+* Mailhog
+
+1. Clone the repository
+
+   * git clone https://github.com/21f3001076/Vehicle-Parking-App-V2.git
+   * cd Vehicle-Parking-App-V2
+2. Backend Setup (setup virtual environment)
+
+   * python -m venv venv
+   * venv\Scripts\activate
+   * pip install -r requirements.txt
+3. Frontend setup (node modules install) (terminal 3)
+
+   * cd frontend
+   * npm install
+4. Start of application
+
+   * Terminal 1 (Redis Server) : redis-server --port 6380
+   * Terminal 2 (Backend Server) : python app.py
+   * Terminal 3 (Frontend Server) : npm run dev
+   * Terminal 4 (Celery Worker) : celery -A app.celery worker --loglevel=info --pool=solo
+   * Terminal 5 (Celery Beat Scheduler) : celery -A app.celery beat --loglevel=info
+   * Terminal 6 (MailHog) : mailhog
+5. Access the application
+
+   * Frontend : [http://localhost:5173](http://localhost:5173)
+   * Backend API : [http://localhost:5000](http://localhost:5000)
+   * MailHog Interface : [http://localhost:8025](http://localhost:8025)
+6. Test The application, Admin Credentials defined in Initial_data.py
+
+### Database Schema
+
+**Core Models**
+
+* **User** : User authentication and profile information
+* **Role** : User roles (admin, user) with Flask-Security
+* **ParkingLot** : Parking facility details and configuration
+* **ParkingSpot** : Individual parking spaces within lots
+* **Reservation** : Booking records with timestamps and costs
+
+### Author
+
+* Lakshay
+* Roll No: 21f3001076
+* Email: [21f3001076@ds.study.iitm.ac.in](mailto:21f3001076@ds.study.iitm.ac.in)
