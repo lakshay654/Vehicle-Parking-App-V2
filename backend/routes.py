@@ -107,14 +107,18 @@ def admin_dashboard():
     occupied_spots = ParkingSpot.query.filter_by(status='O').count()
     total_users = User.query.filter(~User.roles.any(Role.name == 'admin')).count()
     total_reservations = Reservation.query.count()
-    
+    total_earned = db.session.query(db.func.sum(Reservation.parking_cost)).filter(
+        Reservation.parking_cost.isnot(None)
+    ).scalar() or 0
+
     return jsonify({
         'total_lots': total_lots,
         'total_spots': total_spots,
         'available_spots': available_spots,
         'occupied_spots': occupied_spots,
         'total_users': total_users,
-        'total_reservations': total_reservations
+        'total_reservations': total_reservations,
+        'total_earned': round(total_earned, 2)
     })
 
 # Admin dashboard Charts data
@@ -456,6 +460,10 @@ def admin_users():
         # Get total reservations count
         total_reservations = Reservation.query.filter_by(user_id=user.id).count()
         
+        total_spent = db.session.query(db.func.sum(Reservation.parking_cost)).filter(
+            Reservation.user_id == user.id,
+            Reservation.parking_cost.isnot(None)
+        ).scalar() or 0
 
         # Include role in the response
         role = user.roles[0].name if user.roles else 'user'
@@ -465,9 +473,11 @@ def admin_users():
             'email': user.email,
             'username': user.username,
             'is_blocked': user.is_blocked,
+            'role': role,
             'active_reservations': active_reservations,
             'total_reservations': total_reservations,
-            'created_at': user.created_at if user.created_at else None
+            'created_at': user.created_at if user.created_at else None,
+            'total_spent': round(total_spent, 2)
         })
     
     return jsonify(user_data)
