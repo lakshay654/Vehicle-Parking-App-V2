@@ -148,6 +148,7 @@
                   <h6>Reservation Statistics</h6>
                   <p><strong>Active Reservations:</strong> {{ userDetails.activeReservations }}</p>
                   <p><strong>Total Reservations:</strong> {{ userDetails.totalReservations }}</p>
+                  <p><strong>Total Spent:</strong> ₹{{ userDetails.totalSpent || 0 }}</p>
                 </div>
               </div>
               
@@ -398,10 +399,11 @@ export default {
           isBlocked: user.is_blocked,
           createdAt: user.created_at,
           reservationCount: user.total_reservations,
-          activeReservations: user.active_reservations
+          activeReservations: user.active_reservations,
+          totalSpent: user.total_spent || 0
         }));
       } catch (error) {
-        console.error('Error fetching users:', error);
+        console.error('Error  fetching users:', error);
         this.error = 'Failed to load users. Please try again later.';
       } finally {
         this.loading = false;
@@ -501,6 +503,7 @@ export default {
           createdAt: user.createdAt,
           activeReservations: user.activeReservations,
           totalReservations: user.reservationCount,
+          totalSpent: user.totalSpent,
           reservations: response.data.reservations || []
         };
       } catch (error) {
