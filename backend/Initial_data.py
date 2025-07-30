@@ -30,7 +30,7 @@ with app.app_context():
             email="admin@gmail.com",
             username="admin",
             password=hash_password("admin123"),
-            roles=["admin"]  # Assign admin role directly
+            roles=["admin"]
         ) 
         # Commit the user changes
         db.session.commit()
