@@ -23,15 +23,15 @@ class DevelopmentConfig(Config):
     # Flask-Mail (MailHog)
     MAIL_SERVER = 'localhost'
     MAIL_PORT = 1025
-    MAIL_USERNAME = 'your-email@gmail.com' 
-    MAIL_PASSWORD = 'your-app-password'
+    MAIL_USERNAME = 'parking-mail@gmail.com' 
+    MAIL_PASSWORD = 'password'
     MAIL_USE_TLS = False
     MAIL_USE_SSL = False
-    MAIL_DEFAULT_SENDER = 'noreply@yourapp.com'
+    MAIL_DEFAULT_SENDER = 'noreply@parkingapp.com'
 
     # # Flask-Caching Configuration
     CACHE_TYPE = 'RedisCache'
-    CACHE_DEFAULT_TIMEOUT = 300  # 5 minutes default
+    CACHE_DEFAULT_TIMEOUT = 300
     CACHE_REDIS_HOST = 'localhost'
     CACHE_REDIS_PORT = 6380
     CACHE_REDIS_DB = 1
