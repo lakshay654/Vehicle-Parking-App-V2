@@ -80,6 +80,15 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-3 mb-3">
+              <div class="card bg-success text-dark">
+                <div class="card-body text-center">
+                  <i class="fas fa-inr fa-3x mb-3"></i>
+                  <h1>₹{{ stats.totalEarned || 0 }}</h1>
+                  <h5>Total Earned</h5>
+                </div>
+              </div>
+            </div>
             <div class="col-md-6 mb-3">
               <div class="card">
                 <div class="card-body">
@@ -147,7 +156,8 @@ export default {
         availableSpots: 0,
         occupiedSpots: 0,
         totalUsers: 0,
-        totalReservations: 0
+        totalReservations: 0,
+        totalEarned: 0
       },
       lotsChart: null,
       reservationsChart: null,
@@ -209,7 +219,8 @@ export default {
         availableSpots: response.data.available_spots || 0,
         occupiedSpots: response.data.occupied_spots || 0,
         totalUsers: response.data.total_users || 0,
-        totalReservations: response.data.total_reservations || 0
+        totalReservations: response.data.total_reservations || 0,
+        totalEarned: response.data.total_earned || 0
       };
     },
 
